@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Ivy | Our Universe</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Dynamic Night Sky Canvas -->
+    <canvas id="starCanvas"></canvas>
+
+    <!-- Background Audio -->
+     <audio id="bgMusic" loop preload="auto">
+        <!-- #t=00:50,02:10 ဆိုသည်မှာ သီချင်းရဲ့ စက္ကန့် ၅၀ ကနေ ၂ မိနစ် ၁၀ စက္ကန့်ထိ အဓိကအပိုင်းကိုပဲ ပတ်ချာလည် ဖွင့်ပေးမည်ဖြစ်သည် -->
+        <source src="young_and_beautiful.mp3#t=00:50,02:10" type="audio/mpeg">
+    </audio>
+    
+    <!-- Password Lock Screen -->
+    <div class="password-overlay" id="passwordOverlay">
+        <div class="password-card">
+            <div class="lock-icon"><i class="fa-solid fa-moon"></i></div>
+            <h2>STARRY PASSCODE</h2>
+            <p>Enter our special memory date to unlock...</p>
+            <form id="passwordForm" onsubmit="event.preventDefault(); unlockPresentation();">
+                <div class="input-group">
+                    <input type="password" id="passwordInput" placeholder="••••" autofocus maxlength="10">
+                </div>
+                <button type="submit" class="password-btn">
+                    <i class="fa-solid fa-meteor" style="margin-right: 8px;"></i> UNLOCK UNIVERSE
+                </button>
+            </form>
+            <div class="error-msg" id="errorMsg"><i class="fa-solid fa-circle-exclamation"></i> Incorrect passcode. Try again!</div>
+        </div>
+    </div>
+
+    <!-- Main Deck Container -->
+    <div class="deck-container" id="deckContainer">
+        <!-- Header Bar -->
+        <header class="presentation-header" id="headerBar">
+            <div class="brand-logo">
+                <i class="fa-solid fa-meteor"></i> OUR UNIVERSE
+            </div>
+            
+            <div class="music-indicator muted" id="musicToggle" onclick="toggleAudio()" title="Play/Pause Music">
+                <div class="music-waves">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Slides Viewport -->
+        <main class="slides-wrapper">
+            
+            <!-- Slide 1 -->
+            <section class="slide-page active" id="slide1">
+                <div class="slide-title-box">
+                    <div class="slide-subtitle">CHAPTER 01 / THE BEGINNING</div>
+                    <h1 class="typewriter-heading" data-text="Written In The Stars ✨"></h1>
+                </div>
+                <div class="sentence-container">
+                    <div class="reveal-line" data-delay="100">
+                        <i class="fa-solid fa-sparkles" style="color: var(--accent-cyan); margin-right: 12px;"></i>
+                        Every love story is beautiful, but <highlight>ours is my absolute favorite.</highlight>
+                    </div>
+                    <div class="reveal-line" data-delay="600">
+                        <i class="fa-solid fa-calendar-day" style="color: var(--accent-cyan); margin-right: 12px;"></i>
+                        🗓️ <strong>3.11.2025</strong> - The night our constellations aligned and everything changed forever...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 2 -->
+            <section class="slide-page" id="slide2">
+                <div class="slide-title-box">
+                    <div class="slide-subtitle">CHAPTER 02 / FIRST DATE</div>
+                    <h1 class="typewriter-heading" data-text="An Unforgettable Evening 🌙"></h1>
+                </div>
+                <div class="sentence-container">
+                    <div class="reveal-line" data-delay="100">
+                        <i class="fa-solid fa-star" style="color: var(--accent-cyan); margin-right: 12px;"></i>
+                        🗓️ <strong>23.11.2025</strong> - The day we created memories that will shine endlessly.
+                    </div>
+                    <div class="reveal-line" data-delay="600">
+                        <i class="fa-solid fa-sun" style="color: var(--accent-cyan); margin-right: 12px;"></i>
+                        Watching the sunset together under the endless sky, lost in conversations.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3 -->
+            <section class="slide-page" id="slide3">
+                <div class="slide-title-box">
+                    <div class="slide-subtitle">CHAPTER 03 / ETERNITY</div>
+                    <h1 class="typewriter-heading" data-text="Into The Future 💫"></h1>
+                </div>
+                <div class="sentence-container">
+                    <div class="reveal-line" data-delay="100">
+                        <i class="fa-solid fa-infinity" style="color: var(--accent-cyan); margin-right: 12px;"></i>
+                        Through all the galaxies and lifetimes, <highlight>I would still choose you.</highlight>
+                    </div>
+                    <div class="reveal-line" data-delay="600">
+                        <i class="fa-solid fa-heart" style="color: var(--accent-cyan); margin-right: 12px;"></i>
+                        No matter where life takes us, my hand is forever yours to hold.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Secret Love Letter with Shooting Star Trigger -->
+            <section class="slide-page" id="slide4">
+                <div class="slide-content-block" id="letterBlock">
+                    <div class="slide-title-box">
+                        <div class="slide-subtitle">CHAPTER 04 / MY FOREVER LOVE 💖</div>
+                        <h1 class="typewriter-heading" data-text="To My Dearest Ivy..."></h1>
+                    </div>
+                    <div class="sentence-container">
+                        <div class="reveal-line" data-delay="200">
+                            You stepped into my universe when everything felt dark, becoming the brightest star I could ever hold. Thank you for choosing me every single day.
+                        </div>
+                        <div class="reveal-line" data-delay="800">
+                            No matter how time flies, my world will always revolve around you. You are my home, my universe, and my greatest love.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Cinematic Ending Quote Overlay -->
+                <div class="final-cinematic-screen hidden" id="finalEndingScreen">
+                    <div class="ivy-title">Ivy <i class="fa-solid fa-heart heart-pink"></i></div>
+                    <p class="final-quote-text">"Even when youth is over, I will continue to love you."</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
